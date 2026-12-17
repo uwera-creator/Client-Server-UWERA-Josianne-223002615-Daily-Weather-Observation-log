@@ -1,0 +1,13 @@
+Daily Weather Observation Log — Project 105
+Copyright (c) 2026 UWERA Josiane (Student ID: 223002615)
+All rights reserved.
+
+This software was created for academic coursework. No part of this project
+may be copied, redistributed or submitted as another student's work without
+written permission from the copyright holder.
+
+Third-party components remain under their own licences:
+Django (BSD-3-Clause), Django REST framework (BSD-3-Clause),
+django-cors-headers (MIT), psycopg (LGPL-3.0), dj-database-url (MIT),
+python-dotenv (BSD-3-Clause), Next.js and React (MIT),
+Supabase JS client (MIT).

@@ -1,0 +1,10 @@
+'use client';
+import {useState,FormEvent} from 'react';
+import {useRouter} from 'next/navigation';
+import Link from 'next/link';
+import {supabase} from '../../lib/api';
+export default function Login(){
+ const router=useRouter();const [email,setEmail]=useState('');const [password,setPassword]=useState('');const [error,setError]=useState('');const [busy,setBusy]=useState(false);
+ async function login(e:FormEvent){e.preventDefault();if(!supabase)return;setBusy(true);setError('');try{const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;router.replace('/')}catch(e){setError((e as Error).message)}finally{setBusy(false)}}
+ return <div className="login-page"><section className="login-story"><span className="brand-icon">☀</span><span className="eyebrow">DAILY WEATHER · PROJECT 105</span><h1>Small readings.<br/>A clearer picture.</h1><p>A simple workspace for observers to capture temperature, track rainfall and understand changing conditions.</p><div className="login-pills"><span>Django API</span><span>Supabase Auth</span><span>Next.js client</span></div></section><section className="login-form"><div className="panel form-panel"><h2>Welcome back</h2><p className="muted">Sign in to your observer workspace.</p>{supabase ? <form onSubmit={login}>{error && <p role="alert" className="error">{error}</p>}<label>Email address<input type="email" autoComplete="username" required value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password<input type="password" autoComplete="current-password" minLength={6} required value={password} onChange={e=>setPassword(e.target.value)}/></label><button className="primary" disabled={busy}>{busy?'Signing in…':'Sign in'}</button><p className="helper">Your administrator must create your Supabase user and assign the observer role.</p></form> : <><p>Supabase is not configured. Use the local demo to explore fictional sample data.</p><Link className="button primary" href="/">Open demo workspace →</Link></>}<p className="copyright">© 2026 UWERA Josiane · Student ID 223002615</p></div></section></div>;
+}

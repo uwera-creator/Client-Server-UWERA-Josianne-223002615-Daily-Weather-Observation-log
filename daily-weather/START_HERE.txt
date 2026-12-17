@@ -1,0 +1,17 @@
+PROJECT 105: DAILY WEATHER OBSERVATION LOG
+Author: UWERA Josiane (223002615)
+Copyright (c) 2026 UWERA Josiane. All rights reserved.
+
+1. Open README.md for the quick-start steps (Windows and macOS/Linux).
+2. Start the Django backend, migrate, and run seed_demo.
+3. Start the Next.js frontend and open http://localhost:3000.
+4. Demo: record a valid reading, then show the 90 C server rejection.
+5. Personalize docs/PROJECT_REPORT.md with your student details.
+6. To host online, follow docs/DEPLOYMENT.md (Vercel frontend + Render API).
+
+INCLUDED: Django + Next.js source, Supabase setup SQL, 10 sample readings,
+22 passing tests, API documentation, report, demo script and screenshots.
+
+Local demo runs without credentials. To demonstrate the required real
+Supabase database and login, configure your own project using README.md.
+No hosted site or actual Supabase credentials are included.

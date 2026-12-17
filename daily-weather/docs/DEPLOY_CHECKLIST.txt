@@ -1,0 +1,24 @@
+PROJECT 105 - DEPLOYMENT CHECKLIST (Vercel + Render + Supabase)
+
+[ ] 1. Project runs locally (README quick start)
+[ ] 2. GitHub repo pushed; no .env / .env.local / node_modules committed
+[ ] 3. Render Blueprint imported from render.yaml
+[ ] 4. Render env vars set:
+        ALLOWED_HOSTS=<service>.onrender.com
+        CORS_ALLOWED_ORIGINS=https://<app>.vercel.app
+        SUPABASE_URL, SUPABASE_ANON_KEY, DATABASE_URL
+[ ] 5. /api/health/ returns {"status":"ok","mode":"supabase"}
+[ ] 6. Supabase: ran 01_hardening_and_aggregate.sql
+[ ] 7. Supabase: created observer user + ran 02_assign_observer_role.sql
+[ ] 8. Supabase: Site URL and Redirect URLs set to the Vercel domain
+[ ] 9. Vercel: Root Directory = frontend
+[ ] 10. Vercel env vars: NEXT_PUBLIC_API_URL, NEXT_PUBLIC_SUPABASE_URL,
+         NEXT_PUBLIC_SUPABASE_ANON_KEY
+[ ] 11. CORS_ALLOWED_ORIGINS updated with the final Vercel URL; redeployed
+[ ] 12. Login works; dashboard loads
+[ ] 13. 201 valid reading, 400 for 90 C, 400 for duplicate hour
+[ ] 14. Screenshots captured for the report
+[ ] 15. Report states what was actually deployed and tested
+
+REMINDER: Free Render instances sleep. Open /api/health/ once before demoing.
+NEVER commit secrets or a Supabase service-role key.
