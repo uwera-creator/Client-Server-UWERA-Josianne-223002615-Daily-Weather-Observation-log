@@ -193,6 +193,14 @@ Vercel hosts the **Next.js frontend**; it cannot run Django. Deploy the API to R
 
 Set `DEBUG=false`, `WEATHER_DEMO_MODE=false`, a random DJANGO_SECRET_KEY, real database/auth settings, ALLOWED_HOSTS and CORS_ALLOWED_ORIGINS for your HTTPS frontend. Run migrations and use a managed Django service with Gunicorn (e.g. `gunicorn config.wsgi:application --bind 127.0.0.1:8000`) behind an HTTPS reverse proxy. Build the Next.js client with its public environment variables pointing to the HTTPS API. Do not deploy the unauthenticated demo or SQLite database. Follow your hosting provider's managed ingress guidance. Restrict the private database credentials and manage backups.
 
+Frontend: https://client-server-uwera-josianne-223002-psi.vercel.app/login
+Repository: https://github.com/uwera-creator/...
+
+The live Vercel frontend requires the Django API to be running.
+The API is included in the ZIP and verified locally (22 tests passing,
+screenshots in docs/screenshots). Cloud hosting of the Python API was
+not completed before the deadline.
+
 **Before submitting:** fill your report's identity fields, gather any required live Supabase evidence, and comply with your course's AI-assistance policy.
 
 ---
